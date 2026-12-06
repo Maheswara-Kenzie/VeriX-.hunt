@@ -1,3 +1,5 @@
+import { siteHeaderMarkup } from './components/site-header.js';
+
 const screenNames = new Set([
   'aturan', 'diskusi-voting', 'history', 'kartu-rahasia', 'kategori', 'papan-skor', 'setup-pemain',
 ]);
@@ -26,6 +28,10 @@ async function showScreen(name, { push = false, search = '' } = {}) {
 
   const page = new DOMParser().parseFromString(await response.text(), 'text/html');
   if (id !== navigationId) return;
+  if (['beranda', 'kategori', 'history', 'aturan'].includes(name)) {
+    const header = page.querySelector('[data-site-header]');
+    if (header) header.outerHTML = siteHeaderMarkup();
+  }
   document.title = page.title;
   document.body.className = page.body.className;
   document.body.innerHTML = page.body.innerHTML.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');

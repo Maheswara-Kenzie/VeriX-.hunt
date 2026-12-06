@@ -9,16 +9,17 @@
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
 </head>
 <body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased min-h-screen">
-  <div class="min-h-screen flex flex-col max-w-md md:max-w-3xl lg:max-w-6xl mx-auto px-page-margin pt-gutter-lg pb-28 lg:pb-gutter-xl gap-gutter-lg">
+  <div class="min-h-screen flex flex-col max-w-md md:max-w-3xl lg:max-w-6xl mx-auto px-page-margin pt-0 pb-28 lg:pb-gutter-xl gap-gutter-lg">
 
     <!-- Top Header -->
     <header data-site-header class="site-header flex items-center justify-between gap-gutter-md">
-      <div class="flex items-center gap-gutter-sm">
-        <a href="./index.html" aria-label="Kembali ke Beranda" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border-2 border-light-outline dark:border-dark-outline">
-          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
-        </a>
-        <span class="font-title text-title-lg">Bank Kata</span>
-      </div>
+      <a href="./index.html" class="flex items-center gap-gutter-md">
+        <img src="./public/avatar.png" alt="" class="w-10 h-10 shrink-0 rounded-xl border-2 border-light-outline dark:border-dark-outline object-cover object-center">
+        <span class="inline-flex items-center gap-1.5 font-title text-title-lg tracking-tight">
+          <span>VeriX</span>
+          <span class="inline-block -rotate-3 px-2 py-0.5 rounded-lg bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-primary italic border border-light-outline-variant dark:border-dark-outline-variant" style="font-family: Georgia, 'Times New Roman', serif;">.hunt</span>
+        </span>
+      </a>
       <button type="button" data-theme-toggle aria-label="Ganti tema terang/gelap" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border-2 border-light-outline dark:border-dark-outline font-label text-label-lg" aria-pressed="false">
         <span class="material-symbols-outlined text-title-md" data-theme-icon aria-hidden="true">dark_mode</span>
         <span class="hidden sm:inline" data-theme-label>Tema Gelap</span>
