@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kategori Kata — VeriX .hunt</title>
+  <link rel="stylesheet" href="./dist/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Source+Code+Pro:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased min-h-screen">
+  <div class="min-h-screen flex flex-col max-w-md md:max-w-3xl lg:max-w-6xl mx-auto px-page-margin pt-gutter-lg pb-28 lg:pb-gutter-xl gap-gutter-lg">
+
+    <!-- Top Header -->
+    <header class="flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <a href="./index.html" aria-label="Kembali ke Beranda" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border-2 border-light-outline dark:border-dark-outline">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        </a>
+        <span class="font-title text-title-lg">Bank Kata</span>
+      </div>
+      <button type="button" data-theme-toggle aria-label="Ganti tema terang/gelap" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border-2 border-light-outline dark:border-dark-outline font-label text-label-lg" aria-pressed="false">
+        <span class="material-symbols-outlined text-title-md" data-theme-icon aria-hidden="true">dark_mode</span>
+        <span class="hidden sm:inline" data-theme-label>Tema Gelap</span>
+      </button>
+    </header>
+
+    <div class="flex items-baseline justify-between gap-gutter-sm">
+      <h1 class="font-display text-display-lg-mobile md:text-display-lg">Kategori Kata</h1>
+      <span id="total-pairs-badge" class="bg-light-surface-container dark:bg-dark-surface-container px-gutter-md py-gutter-xs rounded-full font-mono text-mono-md border-2 border-light-outline dark:border-dark-outline">... PASANG</span>
+    </div>
+
+    <div id="wordbank-error-box"></div>
+
+    <!-- Bento 3 Kolom Desktop (8:4) -->
+    <main class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+      <div class="lg:col-span-8 flex flex-col gap-gutter-md">
+        <!-- Kartu Acak Unggulan -->
+        <button type="button" id="card-random-cat" data-cat-id="acak" aria-pressed="true" class="w-full text-left bg-light-inverse-surface dark:bg-dark-inverse-surface text-light-inverse-on-surface dark:text-dark-inverse-on-surface rounded-xl p-gutter-lg border-2 border-light-primary dark:border-dark-primary flex flex-col gap-gutter-sm transition-transform duration-state-change active:scale-[0.99]">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm">Rekomendasi</span>
+            <span class="material-symbols-outlined text-title-lg text-light-primary dark:text-dark-primary" aria-hidden="true">shuffle</span>
+          </div>
+          <h2 class="font-headline text-headline-md">Acak (Semua Kategori)</h2>
+          <p id="random-cat-desc" class="font-body text-body-md text-light-surface-container dark:text-dark-on-surface-variant">
+            Ambil pasangan kata acak dari seluruh kategori yang tersedia.
+          </p>
+        </button>
+
+        <!-- Daftar Kategori dari JSON -->
+        <section class="flex flex-col gap-gutter-sm">
+          <h2 class="font-title text-title-lg">Daftar Paket Kata</h2>
+          <div id="category-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm"></div>
+        </section>
+      </div>
+
+      <!-- Panel Ringkasan & Lanjut Sticky -->
+      <aside class="lg:col-span-4 lg:sticky lg:top-6 bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest rounded-xl p-gutter-lg border-2 border-light-outline dark:border-dark-outline flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between pb-gutter-xs border-b border-light-outline-variant dark:border-dark-outline-variant">
+          <span class="font-title text-title-md">Kategori Terpilih</span>
+          <span id="summary-pair-count" class="font-mono text-mono-md text-light-primary dark:text-dark-primary">0</span>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <h3 id="summary-cat-name" class="font-headline text-headline-md">Acak (Semua Kategori)</h3>
+          <p id="summary-cat-desc" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            Memuat daftar kategori dari bank kata...
+          </p>
+        </div>
+        <a id="btn-next-setup" href="./setup-pemain.html?kategori=acak" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-gutter-lg py-3.5 rounded-full border-2 border-light-outline dark:border-dark-outline font-label text-label-lg transition-transform duration-state-change active:scale-95">
+          <span>Lanjut ke Setup</span>
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
+        </a>
+      </aside>
+    </main>
+  </div>
+
+  <!-- 5-Slot Bottom Navbar (Mobile & Tablet) -->
+  <nav aria-label="Navigasi Utama" class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border-t-2 border-light-outline dark:border-dark-outline rounded-t-xl">
+    <div class="max-w-md md:max-w-3xl mx-auto px-gutter-md h-16 grid grid-cols-5 items-center">
+      <a href="./index.html" aria-label="Beranda" class="flex flex-col items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+        <span class="w-9 h-9 rounded-lg flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span>
+        </span>
+      </a>
+      <a href="./kategori.html" aria-label="Kategori Kata" class="flex flex-col items-center justify-center text-light-on-surface dark:text-dark-on-surface">
+        <span class="w-9 h-9 rounded-lg bg-light-surface-container dark:bg-dark-surface-container border-2 border-light-outline dark:border-dark-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">grid_view</span>
+        </span>
+      </a>
+      <div class="flex items-center justify-center">
+        <a href="./setup-pemain.html" aria-label="Mulai Permainan Baru" class="w-16 h-16 shrink-0 -mt-10 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary border-4 border-light-background dark:border-dark-background flex items-center justify-center transition-transform duration-state-change hover:scale-105 active:scale-95">
+          <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">add</span>
+        </a>
+      </div>
+      
+      <a href="./aturan.html" aria-label="Aturan Permainan" class="flex flex-col items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+        <span class="w-9 h-9 rounded-lg flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">format_list_bulleted</span>
+        </span>
+      </a>
+    </div>
+  </nav>
+
+  <script type="module" src="./src/screens/kategori.js"></script>
+</body>
+</html>

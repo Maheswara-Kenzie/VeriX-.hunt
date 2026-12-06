@@ -1,0 +1,322 @@
+{
+    "versi": 1,
+    "catatan": "Tiap pasangan: a dan b adalah dua kata mirip. Penetapan mana yang jadi kata Civilian dan mana kata Undercover harus diacak saat game dimulai (jangan selalu a = Civilian).",
+    "kategori": [
+        {
+            "id": "makanan-minuman",
+            "nama": "Makanan & Minuman",
+            "pasangan": [
+                {
+                    "a": "Kopi",
+                    "b": "Teh"
+                },
+                {
+                    "a": "Nasi goreng",
+                    "b": "Mie goreng"
+                },
+                {
+                    "a": "Bakso",
+                    "b": "Soto"
+                },
+                {
+                    "a": "Pizza",
+                    "b": "Burger"
+                },
+                {
+                    "a": "Jus jeruk",
+                    "b": "Jus apel"
+                },
+                {
+                    "a": "Keripik",
+                    "b": "Kerupuk"
+                },
+                {
+                    "a": "Susu",
+                    "b": "Yoghurt"
+                },
+                {
+                    "a": "Pisang goreng",
+                    "b": "Bakwan"
+                },
+                {
+                    "a": "Rendang",
+                    "b": "Semur"
+                }
+            ]
+        },
+        {
+            "id": "hewan",
+            "nama": "Hewan",
+            "pasangan": [
+                {
+                    "a": "Kucing",
+                    "b": "Anjing"
+                },
+                {
+                    "a": "Kelinci",
+                    "b": "Hamster"
+                },
+                {
+                    "a": "Buaya",
+                    "b": "Komodo"
+                },
+                {
+                    "a": "Lebah",
+                    "b": "Tawon"
+                },
+                {
+                    "a": "Bebek",
+                    "b": "Angsa"
+                },
+                {
+                    "a": "Sapi",
+                    "b": "Kerbau"
+                },
+                {
+                    "a": "Harimau",
+                    "b": "Singa"
+                },
+                {
+                    "a": "Kupu-kupu",
+                    "b": "Ngengat"
+                }
+            ]
+        },
+        {
+            "id": "tempat",
+            "nama": "Tempat",
+            "pasangan": [
+                {
+                    "a": "Pantai",
+                    "b": "Kolam renang"
+                },
+                {
+                    "a": "Sekolah",
+                    "b": "Kampus"
+                },
+                {
+                    "a": "Mal",
+                    "b": "Pasar"
+                },
+                {
+                    "a": "Bioskop",
+                    "b": "Teater"
+                },
+                {
+                    "a": "Rumah sakit",
+                    "b": "Puskesmas"
+                },
+                {
+                    "a": "Perpustakaan",
+                    "b": "Toko buku"
+                },
+                {
+                    "a": "Bandara",
+                    "b": "Stasiun"
+                },
+                {
+                    "a": "Restoran",
+                    "b": "Warung"
+                },
+                {
+                    "a": "Warkop",
+                    "b": "Kafe"
+                }
+            ]
+        },
+        {
+            "id": "benda",
+            "nama": "Benda Sehari-hari",
+            "pasangan": [
+                {
+                    "a": "Sendok",
+                    "b": "Garpu"
+                },
+                {
+                    "a": "Pensil",
+                    "b": "Pulpen"
+                },
+                {
+                    "a": "Sepatu",
+                    "b": "Sandal"
+                },
+                {
+                    "a": "Kursi",
+                    "b": "Sofa"
+                },
+                {
+                    "a": "Payung",
+                    "b": "Jas hujan"
+                },
+                {
+                    "a": "Kipas angin",
+                    "b": "AC"
+                },
+                {
+                    "a": "Laptop",
+                    "b": "Tablet"
+                },
+                {
+                    "a": "Tas",
+                    "b": "Dompet"
+                },
+                {
+                    "a": "Bantal",
+                    "b": "Guling"
+                }
+            ]
+        },
+        {
+            "id": "profesi",
+            "nama": "Profesi",
+            "pasangan": [
+                {
+                    "a": "Dokter",
+                    "b": "Perawat"
+                },
+                {
+                    "a": "Guru",
+                    "b": "Dosen"
+                },
+                {
+                    "a": "Polisi",
+                    "b": "Satpam"
+                },
+                {
+                    "a": "Pilot",
+                    "b": "Pramugari"
+                },
+                {
+                    "a": "Petani",
+                    "b": "Nelayan"
+                },
+                {
+                    "a": "Pelukis",
+                    "b": "Fotografer"
+                },
+                {
+                    "a": "Jaksa",
+                    "b": "Hakim"
+                },
+                {
+                    "a": "Programmer",
+                    "b": "Desainer"
+                },
+                {
+                    "a": "Koki",
+                    "b": "Barista"
+                }
+            ]
+        },
+        {
+            "id": "aktivitas",
+            "nama": "Aktivitas & Hobi",
+            "pasangan": [
+                {
+                    "a": "Berenang",
+                    "b": "Menyelam"
+                },
+                {
+                    "a": "Memasak",
+                    "b": "Memanggang"
+                },
+                {
+                    "a": "Menulis",
+                    "b": "Menggambar"
+                },
+                {
+                    "a": "Futsal",
+                    "b": "Sepak bola"
+                },
+                {
+                    "a": "Badminton",
+                    "b": "Tenis"
+                },
+                {
+                    "a": "Karaoke",
+                    "b": "Konser"
+                },
+                {
+                    "a": "Berkemah",
+                    "b": "Mendaki gunung"
+                },
+                {
+                    "a": "Bersepeda",
+                    "b": "Berlari"
+                },
+                {
+                    "a": "Komik",
+                    "b": "Novel"
+                }
+            ]
+        },
+        {
+            "id": "transportasi",
+            "nama": "Transportasi",
+            "pasangan": [
+                {
+                    "a": "Bus",
+                    "b": "Angkot"
+                },
+                {
+                    "a": "Kereta api",
+                    "b": "MRT"
+                },
+                {
+                    "a": "Motor",
+                    "b": "Sepeda"
+                },
+                {
+                    "a": "Pesawat",
+                    "b": "Helikopter"
+                },
+                {
+                    "a": "Kapal",
+                    "b": "Perahu"
+                },
+                {
+                    "a": "Taksi",
+                    "b": "Ojek online"
+                },
+                {
+                    "a": "Truk",
+                    "b": "Mobil pickup"
+                }
+            ]
+        },
+        {
+            "id": "alam",
+            "nama": "Alam",
+            "pasangan": [
+                {
+                    "a": "Sungai",
+                    "b": "Danau"
+                },
+                {
+                    "a": "Matahari",
+                    "b": "Bulan"
+                },
+                {
+                    "a": "Hutan",
+                    "b": "Kebun"
+                },
+                {
+                    "a": "Embun",
+                    "b": "Kabut"
+                },
+                {
+                    "a": "Gunung",
+                    "b": "Bukit"
+                },
+                {
+                    "a": "Ombak",
+                    "b": "Arus"
+                },
+                {
+                    "a": "Mawar",
+                    "b": "Melati"
+                }
+            ]
+        }
+    ]
+}

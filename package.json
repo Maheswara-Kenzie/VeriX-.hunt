@@ -1,0 +1,16 @@
+{
+  "name": "verix-hunt",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "VeriX .hunt — Game tebak kata sosial tatap muka",
+  "scripts": {
+    "dev": "tailwindcss -i ./src/styles/input.css -o ./dist/styles.css --watch",
+    "build": "tailwindcss -i ./src/styles/input.css -o ./dist/styles.css --minify && node scripts/build.mjs",
+    "lint": "node scripts/lint.mjs",
+    "test": "node --test tests/*.test.js"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}

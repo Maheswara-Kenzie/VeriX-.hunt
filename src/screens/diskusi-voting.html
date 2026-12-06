@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diskusi &amp; Voting — VeriX .hunt</title>
+  <link rel="stylesheet" href="./dist/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Source+Code+Pro:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased min-h-screen">
+  <div class="min-h-screen flex flex-col max-w-md md:max-w-3xl lg:max-w-6xl mx-auto px-page-margin pt-gutter-lg pb-gutter-xl gap-gutter-lg">
+
+    <!-- Header -->
+    <header class="flex items-center justify-between gap-gutter-md">
+      <button type="button" id="btn-exit-open" aria-label="Keluar ke Beranda" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border-2 border-light-outline dark:border-dark-outline font-label text-label-sm">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">home</span>
+        <span>Keluar</span>
+      </button>
+      <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg">Diskusi &amp; Voting</h1>
+      <button type="button" data-theme-toggle aria-label="Ganti tema terang/gelap" class="w-10 h-10 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border-2 border-light-outline dark:border-dark-outline flex items-center justify-center" aria-pressed="false">
+        <span class="material-symbols-outlined text-title-md" data-theme-icon aria-hidden="true">dark_mode</span>
+      </button>
+    </header>
+
+    <!-- Bento 2 Kolom Desktop (7:5) -->
+    <main class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+      <!-- Kiri (7): Urutan Bicara & Daftar Pemain -->
+      <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+        <!-- Hero Petunjuk Lisan -->
+        <section class="bg-light-inverse-surface dark:bg-dark-inverse-surface text-light-inverse-on-surface dark:text-dark-inverse-on-surface rounded-xl p-gutter-lg border-2 border-light-outline dark:border-dark-primary flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span id="round-badge" class="font-label text-label-sm uppercase tracking-wider text-light-surface-container dark:text-dark-on-surface-variant">Ronde 1 • Petunjuk Lisan</span>
+            <span id="category-tag" class="bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm">Acak</span>
+          </div>
+          <h2 class="font-title text-title-lg">
+            Mulai bicara dari: <span id="starter-name" class="text-light-primary dark:text-dark-primary underline decoration-2 underline-offset-4">-</span>
+          </h2>
+          <p class="font-body text-body-md text-light-surface-container dark:text-dark-on-surface-variant">
+            Beri 1 petunjuk lisan searah jarum jam (pemain tersingkir dilewati), lalu lakukan voting.
+          </p>
+        </section>
+
+        <!-- Urutan Bicara & Status Pemain -->
+        <section class="bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest rounded-xl p-gutter-lg border-2 border-light-outline dark:border-dark-outline flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-title text-title-lg">Urutan Bicara &amp; Pemain</h2>
+            <span id="alive-count-badge" class="font-mono text-mono-md px-gutter-sm py-0.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline">0 hidup</span>
+          </div>
+          <ul id="speaking-order-list" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm"></ul>
+          <div id="eliminated-section" class="hidden pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs">
+            <h3 class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant dark:text-dark-on-surface-variant">Sudah Tersingkir (Kata tetap rahasia)</h3>
+            <ul id="eliminated-list" class="flex flex-wrap gap-gutter-sm"></ul>
+          </div>
+        </section>
+      </div>
+
+      <!-- Kanan (5): Panel Aksi Voting/Hasil & Info Ronde -->
+      <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+        <section id="action-panel" class="bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest rounded-xl p-gutter-lg border-2 border-light-outline dark:border-dark-primary flex flex-col gap-gutter-md">
+          <!-- Diisi dinamis oleh diskusi-voting.js sesuai fase -->
+        </section>
+
+        <section class="bg-light-surface-container-low dark:bg-dark-surface-container-low rounded-xl p-gutter-md border-2 border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-sm">
+          <div>
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Metode Voting Aktif</span>
+            <p id="voting-mode-label" class="font-title text-title-md">Mode A: Voting Rahasia</p>
+          </div>
+          <span class="material-symbols-outlined text-title-lg text-light-tertiary dark:text-dark-tertiary" aria-hidden="true">how_to_vote</span>
+        </section>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Modal Konfirmasi Eliminasi (Mode B) -->
+  <div id="confirm-elim-modal" class="hidden fixed inset-0 z-50 bg-light-scrim/60 flex items-center justify-center p-page-margin" role="dialog" aria-modal="true" aria-labelledby="elim-modal-title">
+    <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface border-2 border-light-outline dark:border-dark-primary rounded-xl p-gutter-lg max-w-sm w-full flex flex-col gap-gutter-md">
+      <h2 id="elim-modal-title" class="font-headline text-headline-md">Singkirkan Pemain?</h2>
+      <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        Yakin menyingkirkan <strong id="elim-target-name">-</strong> dari ronde ini? Perannya akan langsung diungkap.
+      </p>
+      <div class="flex items-center justify-end gap-gutter-sm">
+        <button id="btn-elim-cancel" type="button" class="px-gutter-md py-2.5 rounded-full border-2 border-light-outline dark:border-dark-outline font-label text-label-lg">Batal</button>
+        <button id="btn-elim-confirm" type="button" class="px-gutter-md py-2.5 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary border-2 border-light-outline dark:border-dark-outline font-label text-label-lg">Ya, Singkirkan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Konfirmasi Keluar -->
+  <div id="exit-modal" class="hidden fixed inset-0 z-50 bg-light-scrim/60 flex items-center justify-center p-page-margin" role="dialog" aria-modal="true" aria-labelledby="exit-modal-title">
+    <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface border-2 border-light-outline dark:border-dark-primary rounded-xl p-gutter-lg max-w-sm w-full flex flex-col gap-gutter-md">
+      <h2 id="exit-modal-title" class="font-headline text-headline-md">Keluar ke Beranda?</h2>
+      <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        Permainan yang sedang berlangsung akan dihentikan.
+      </p>
+      <div class="flex items-center justify-end gap-gutter-sm">
+        <button id="btn-exit-cancel" type="button" class="px-gutter-md py-2.5 rounded-full border-2 border-light-outline dark:border-dark-outline font-label text-label-lg">Batal</button>
+        <button id="btn-exit-confirm" type="button" class="px-gutter-md py-2.5 rounded-full bg-light-error dark:bg-dark-error text-light-on-error dark:text-dark-on-error border-2 border-light-outline dark:border-dark-outline font-label text-label-lg">Ya, Keluar</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/screens/diskusi-voting.js"></script>
+</body>
+</html>

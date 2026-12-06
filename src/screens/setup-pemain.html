@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Setup Pemain — VeriX .hunt</title>
+  <link rel="stylesheet" href="./dist/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Source+Code+Pro:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased min-h-screen">
+  <div class="min-h-screen flex flex-col max-w-md md:max-w-3xl lg:max-w-6xl mx-auto px-page-margin pt-gutter-lg pb-gutter-xl gap-gutter-lg">
+
+    <!-- Contextual Header -->
+    <header class="flex items-center justify-between gap-gutter-md">
+      <a href="./kategori.html" aria-label="Kembali ke Kategori" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border-2 border-light-outline dark:border-dark-outline">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+      </a>
+      <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg">Setup Pemain</h1>
+      <button type="button" data-theme-toggle aria-label="Ganti tema terang/gelap" class="w-11 h-11 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border-2 border-light-outline dark:border-dark-outline flex items-center justify-center" aria-pressed="false">
+        <span class="material-symbols-outlined text-title-md" data-theme-icon aria-hidden="true">dark_mode</span>
+      </button>
+    </header>
+
+    <div id="wordbank-error-box"></div>
+
+    <!-- Bento 2 Kolom Desktop (7:5) -->
+    <main class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+      <!-- Kiri (7): Daftar Pemain -->
+      <section class="lg:col-span-7 bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest rounded-xl p-gutter-lg border-2 border-light-outline dark:border-dark-outline flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div>
+            <h2 class="font-title text-title-lg">Daftar Pemain</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">3–12 pemain. Nama tersimpan otomatis di perangkat.</p>
+          </div>
+          <span id="player-count-badge" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container font-mono text-mono-md border border-light-outline dark:border-dark-outline">0/12</span>
+        </div>
+
+        <form id="add-player-form" class="flex items-center gap-gutter-sm">
+          <div class="relative flex-1 flex items-center">
+            <span class="material-symbols-outlined absolute left-gutter-md text-light-on-surface-variant dark:text-dark-on-surface-variant pointer-events-none" aria-hidden="true">person_add</span>
+            <input id="player-name-input" type="text" maxlength="18" placeholder="Ketik nama pemain..." autocomplete="off" class="w-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border-2 border-light-outline dark:border-dark-outline rounded-lg pl-11 pr-gutter-md py-2.5 font-body text-body-lg placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:border-light-primary dark:focus:border-dark-primary focus:outline-none">
+          </div>
+          <button type="submit" class="inline-flex items-center justify-center bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-gutter-md py-3 rounded-full border-2 border-light-outline dark:border-dark-outline font-label text-label-lg shrink-0">
+            Tambah
+          </button>
+        </form>
+
+        <p id="player-error" class="hidden font-body text-body-md text-light-error dark:text-dark-error" role="alert"></p>
+
+        <ul id="player-list" class="flex flex-col gap-gutter-sm" aria-label="Daftar nama pemain"></ul>
+        <p id="empty-players-hint" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant py-gutter-md text-center border-2 border-dashed border-light-outline-variant dark:border-dark-outline-variant rounded-lg">
+          Belum ada pemain. Tambahkan minimal 3 nama pemain untuk memulai.
+        </p>
+      </section>
+
+      <!-- Kanan (5): Kategori, Peran, Voting & Mulai -->
+      <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+
+        <!-- Kategori Terpilih -->
+        <section class="bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest rounded-xl p-gutter-md border-2 border-light-outline dark:border-dark-outline flex items-center justify-between gap-gutter-md">
+          <div class="min-w-0">
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Kategori Kata</span>
+            <p id="selected-category-label" class="font-title text-title-md truncate">Acak (Semua Kategori)</p>
+          </div>
+          <a href="./kategori.html" class="shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline font-label text-label-sm">
+            Ubah
+          </a>
+        </section>
+
+        <!-- Komposisi Peran -->
+        <section class="bg-light-inverse-surface dark:bg-dark-inverse-surface text-light-inverse-on-surface dark:text-dark-inverse-on-surface rounded-xl p-gutter-lg border-2 border-light-outline dark:border-dark-primary flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between pb-gutter-xs border-b border-light-on-surface-variant/40 dark:border-dark-outline">
+            <span class="font-title text-title-md">Komposisi Peran</span>
+            <span class="font-mono text-mono-md text-light-primary dark:text-dark-primary">AUTO-BALANCE</span>
+          </div>
+
+          <div class="flex items-center justify-between py-1">
+            <span class="font-body text-body-md text-light-surface-container dark:text-dark-on-surface-variant">Civilian</span>
+            <span id="civilian-count" class="font-mono text-mono-md tabular-nums">0</span>
+          </div>
+
+          <div class="flex items-center justify-between py-1">
+            <div class="flex flex-col">
+              <span class="font-body text-body-md">Undercover</span>
+              <span id="uc-suggestion-hint" class="font-label text-label-sm text-light-surface-container/80 dark:text-dark-on-surface-variant">Saran: 1</span>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <button type="button" id="uc-minus" aria-label="Kurangi Undercover" class="w-9 h-9 rounded-full bg-light-on-surface-variant/40 dark:bg-dark-surface-container flex items-center justify-center font-title text-title-md disabled:opacity-40">-</button>
+              <span id="undercover-count" class="font-mono text-mono-md tabular-nums w-6 text-center text-light-primary dark:text-dark-primary">1</span>
+              <button type="button" id="uc-plus" aria-label="Tambah Undercover" class="w-9 h-9 rounded-full bg-light-on-surface-variant/40 dark:bg-dark-surface-container flex items-center justify-center font-title text-title-md disabled:opacity-40">+</button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between py-1 gap-gutter-sm">
+            <div class="flex flex-col">
+              <span class="font-body text-body-md">Mr. White</span>
+              <span id="mw-hint" class="font-label text-label-sm text-light-surface-container/80 dark:text-dark-on-surface-variant">Tanpa kata rahasia (0 atau 1)</span>
+            </div>
+            <button type="button" id="mw-toggle" role="switch" aria-checked="false" class="px-gutter-md py-1.5 rounded-full border border-light-on-surface-variant/60 dark:border-dark-outline font-label text-label-sm bg-light-on-surface-variant/30 dark:bg-dark-surface-container disabled:opacity-40">
+              Nonaktif
+            </button>
+          </div>
+        </section>
+
+        <!-- Metode Voting -->
+        <section class="flex flex-col gap-gutter-xs">
+          <span class="font-title text-title-md">Metode Voting</span>
+          <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest rounded-full p-1 border-2 border-light-outline dark:border-dark-outline grid grid-cols-2">
+            <button type="button" data-vote-mode="A" aria-pressed="true" class="vote-mode-btn bg-light-inverse-surface dark:bg-dark-primary text-light-inverse-on-surface dark:text-dark-on-primary rounded-full py-2.5 font-label text-label-lg">
+              Mode A: Rahasia
+            </button>
+            <button type="button" data-vote-mode="B" aria-pressed="false" class="vote-mode-btn text-light-on-surface dark:text-dark-on-surface rounded-full py-2.5 font-label text-label-lg">
+              Mode B: Lisan
+            </button>
+          </div>
+          <p id="vote-mode-desc" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            Pemain memilih secara rahasia bergiliran di HP; hasil dihitung otomatis.
+          </p>
+        </section>
+
+        <!-- Start Game CTA -->
+        <button id="btn-start-game" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-gutter-lg py-4 rounded-full border-2 border-light-outline dark:border-dark-outline font-label text-label-lg transition-transform duration-state-change active:scale-95 disabled:opacity-50">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">playing_cards</span>
+          <span>Bagikan kartu rahasia</span>
+        </button>
+
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="./src/screens/setup-pemain.js"></script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Papan Skor — VeriX .hunt</title>
+  <link rel="stylesheet" href="./dist/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Source+Code+Pro:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased min-h-screen">
+  <div class="min-h-screen flex flex-col max-w-md md:max-w-3xl lg:max-w-6xl mx-auto px-page-margin pt-gutter-lg pb-gutter-xl gap-gutter-lg">
+
+    <!-- Header -->
+    <header class="flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="w-9 h-9 rounded-lg bg-light-secondary dark:bg-dark-primary text-light-on-secondary dark:text-dark-on-primary flex items-center justify-center border-2 border-light-outline dark:border-dark-outline">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">emoji_events</span>
+        </span>
+        <span class="inline-flex items-center gap-1.5 font-title text-title-lg tracking-tight">
+          <span>VeriX</span>
+          <span class="inline-block -rotate-3 px-2 py-0.5 rounded-lg bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-primary italic border border-light-outline-variant dark:border-dark-outline-variant" style="font-family: Georgia, 'Times New Roman', serif;">.hunt</span>
+        </span>
+      </div>
+      <div class="flex items-center gap-gutter-sm">
+        <span id="round-badge" class="bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface px-gutter-md py-gutter-xs rounded-full font-mono text-mono-md tabular-nums border-2 border-light-outline dark:border-dark-outline">Ronde 1</span>
+        <button type="button" data-theme-toggle aria-label="Ganti tema terang/gelap" class="w-10 h-10 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border-2 border-light-outline dark:border-dark-outline flex items-center justify-center" aria-pressed="false">
+          <span class="material-symbols-outlined text-title-md" data-theme-icon aria-hidden="true">dark_mode</span>
+        </button>
+      </div>
+    </header>
+
+    <h1 class="font-display text-display-lg-mobile md:text-display-lg">Hasil Game &amp; Papan Skor</h1>
+
+    <!-- Bento 2 Kolom Desktop (5:7) -->
+    <main class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+      <!-- Kiri (5): Banner Pemenang, Kedua Kata & Aksi -->
+      <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+        <section class="bg-light-inverse-surface dark:bg-dark-inverse-surface text-light-inverse-on-surface dark:text-dark-inverse-on-surface rounded-xl p-gutter-lg border-2 border-light-outline dark:border-dark-primary flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-sm text-light-surface-container dark:text-dark-on-surface-variant">Pemenang Game</span>
+            <span class="bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm">+1 Bonus Hidup</span>
+          </div>
+          <h2 id="winner-title" class="font-headline text-headline-lg-mobile md:text-headline-lg">-</h2>
+          <p id="winner-subtitle" class="font-body text-body-md text-light-surface-container dark:text-dark-on-surface-variant">-</p>
+
+          <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-xs">
+            <div class="bg-light-on-surface-variant/30 dark:bg-dark-surface-container rounded-lg p-gutter-md">
+              <span class="font-label text-label-sm text-light-surface-container dark:text-dark-on-surface-variant">Kata Civilian</span>
+              <p id="word-civilian" class="font-title text-title-md break-words">-</p>
+            </div>
+            <div class="bg-light-on-surface-variant/30 dark:bg-dark-surface-container border border-light-outline dark:border-dark-primary rounded-lg p-gutter-md">
+              <span class="font-label text-label-sm text-light-surface-container dark:text-dark-on-surface-variant">Kata Undercover</span>
+              <p id="word-undercover" class="font-title text-title-md text-light-primary dark:text-dark-primary break-words">-</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="flex flex-col gap-gutter-sm">
+          <button id="btn-play-again" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-gutter-lg py-3.5 rounded-full border-2 border-light-outline dark:border-dark-outline font-label text-label-lg transition-transform duration-state-change active:scale-95">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">replay</span>
+            <span>Main lagi, pemain sama</span>
+          </button>
+          <button id="btn-new-category" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface px-gutter-lg py-3.5 rounded-full border-2 border-light-outline dark:border-dark-outline font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">grid_view</span>
+            <span>Game Baru (Pilih Kategori)</span>
+          </button>
+          <button id="btn-go-home" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface px-gutter-lg py-3.5 rounded-full border-2 border-light-outline dark:border-dark-outline font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span>
+            <span>Kembali ke Beranda</span>
+          </button>
+        </section>
+      </div>
+
+      <!-- Kanan (7): Papan Skor Sesi & Daftar Peran Semua Pemain -->
+      <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+        <section class="bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest rounded-xl p-gutter-lg border-2 border-light-outline dark:border-dark-outline flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-title text-title-lg">Papan Skor Sesi</h2>
+            <span id="session-games-badge" class="font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant">0 game</span>
+          </div>
+          <ul id="scoreboard-list" class="flex flex-col gap-gutter-sm"></ul>
+        </section>
+
+        <section class="bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest rounded-xl p-gutter-lg border-2 border-light-outline dark:border-dark-outline flex flex-col gap-gutter-sm">
+          <h2 class="font-title text-title-lg">Daftar Peran Semua Pemain</h2>
+          <ul id="roles-reveal-list" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm"></ul>
+        </section>
+      </div>
+
+    </main>
+  </div>
+
+  <script type="module" src="./src/screens/papan-skor.js"></script>
+</body>
+</html>

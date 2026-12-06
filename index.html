@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beranda — VeriX .hunt</title>
+  <link rel="stylesheet" href="./dist/styles.css">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Source+Code+Pro:wght@600&display=swap"
+    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
+    rel="stylesheet">
+</head>
+
+<body
+  class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased min-h-screen">
+  <div
+    class="min-h-screen flex flex-col max-w-md md:max-w-3xl lg:max-w-6xl mx-auto px-page-margin pt-gutter-lg pb-28 lg:pb-gutter-xl gap-gutter-lg">
+
+    <!-- Top Header -->
+    <header class="flex items-center justify-between gap-gutter-md">
+      <a href="./index.html" class="flex items-center gap-gutter-sm">
+        <span
+          class="w-9 h-9 rounded-lg bg-light-secondary dark:bg-dark-primary text-light-on-secondary dark:text-dark-on-primary flex items-center justify-center border-2 border-light-outline dark:border-dark-outline">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">circle</span>
+        </span>
+        <span class="inline-flex items-center gap-1.5 font-title text-title-lg tracking-tight">
+          <span>VeriX</span>
+          <span
+            class="inline-block -rotate-3 px-2 py-0.5 rounded-lg bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-primary italic border border-light-outline-variant dark:border-dark-outline-variant"
+            style="font-family: Georgia, 'Times New Roman', serif;">.hunt</span>
+        </span>
+      </a>
+      <button type="button" data-theme-toggle aria-label="Ganti tema terang/gelap"
+        class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border-2 border-light-outline dark:border-dark-outline font-label text-label-lg"
+        aria-pressed="false">
+        <span class="material-symbols-outlined text-title-md" data-theme-icon aria-hidden="true">dark_mode</span>
+        <span class="hidden sm:inline" data-theme-label>Tema Gelap</span>
+      </button>
+    </header>
+
+    <!-- Page Title -->
+    <div class="flex items-center justify-between gap-gutter-md">
+      <h1 class="font-display text-display-lg-mobile md:text-display-lg">Beranda</h1>
+      <span id="active-game-pill"
+        class="hidden px-gutter-md py-gutter-xs rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-sm border border-light-outline dark:border-dark-outline">
+        Game Aktif Tersimpan
+      </span>
+    </div>
+
+    <!-- Bento Grid 2x2 Desktop -->
+    <main class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+      <!-- Kiri (Besar): Hero + CTA -->
+      <section
+        class="lg:col-span-7 bg-light-inverse-surface dark:bg-dark-inverse-surface text-light-inverse-on-surface dark:text-dark-inverse-on-surface rounded-xl p-gutter-lg border-2 border-light-outline dark:border-dark-primary flex flex-col justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span
+              class="font-label text-label-sm text-light-surface-container dark:text-dark-on-surface-variant">Selamat
+              datang, Agen</span>
+            <span
+              class="bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm">Siap
+              Bermain?</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg leading-snug">
+              Siapakah yang <span
+                class="inline-block -rotate-2 px-2.5 py-0.5 rounded-lg bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-primary italic"
+                style="font-family: Georgia, 'Times New Roman', serif;">menyamar</span> di meja ini?
+            </h2>
+            <p class="font-body text-body-md text-light-surface-container dark:text-dark-on-surface-variant">
+              Satu kata rahasia, dua kubu berbeda. Beri petunjuk lisan, baca gerak-gerik lawan, dan bongkar identitas
+              penyusup sebelum terlambat!
+            </p>
+          </div>
+        </div>
+
+        <!-- Bento Metrics Row -->
+        <div
+          class="grid grid-cols-3 gap-gutter-sm pt-gutter-sm border-t border-light-on-surface-variant/40 dark:border-dark-outline">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-surface-container dark:text-dark-on-surface-variant">Game
+              Sesi</span>
+            <span id="stat-rounds" class="font-mono text-headline-md tabular-nums">0</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span
+              class="font-label text-label-sm text-light-surface-container dark:text-dark-on-surface-variant">Pemain</span>
+            <span id="stat-players"
+              class="font-mono text-headline-md tabular-nums text-light-primary dark:text-dark-primary">3–12</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span
+              class="font-label text-label-sm text-light-surface-container dark:text-dark-on-surface-variant">Kategori</span>
+            <span
+              class="font-mono text-headline-md tabular-nums text-light-surface-container dark:text-dark-tertiary">8</span>
+          </div>
+        </div>
+
+        <!-- Primary CTAs -->
+        <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs">
+          <a href="./kategori.html"
+            class="flex-1 sm:flex-none inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-3.5 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary border-2 border-light-outline dark:border-dark-outline font-label text-label-lg transition-transform duration-state-change active:scale-95">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">play_arrow</span>
+            <span>Mulai Game Baru</span>
+          </a>
+          <a id="btn-resume-game" href="./diskusi-voting.html"
+            class="hidden flex-1 sm:flex-none items-center justify-center gap-gutter-xs px-gutter-lg py-3.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border-2 border-light-outline dark:border-dark-outline font-label text-label-lg transition-transform duration-state-change active:scale-95">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">resume</span>
+            <span>Lanjutkan Game</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Kanan: Ringkasan Aturan (Atas) + Akses Cepat (Bawah) -->
+      <div class="lg:col-span-5 grid grid-cols-1 gap-gutter-lg">
+        <section class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-title text-title-lg">Cara Bermain Singkat</h2>
+            <a href="./aturan.html"
+              class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:underline">Lihat
+              semua</a>
+          </div>
+
+          <article
+            class="bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest rounded-xl p-gutter-md flex items-center gap-gutter-md border-2 border-light-outline dark:border-dark-outline">
+            <div
+              class="w-11 h-11 shrink-0 rounded-lg bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center border border-light-outline dark:border-dark-outline">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add_circle</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-md">1. Atur kategori &amp; pemain</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Pilih
+                kategori kata, 3–12 pemain, peran Mr. White, dan mode voting.</p>
+            </div>
+          </article>
+
+          <article
+            class="bg-light-surface-container dark:bg-dark-surface-container rounded-xl p-gutter-md flex items-center gap-gutter-md border-2 border-light-outline dark:border-dark-outline">
+            <div
+              class="w-11 h-11 shrink-0 rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface flex items-center justify-center border border-light-outline dark:border-dark-outline">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">lock</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-md">2. Oper HP &amp; intip kata</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Tutup
+                kartu sebelum dioper. Aman jika halaman di-refresh.</p>
+            </div>
+          </article>
+
+          <article
+            class="bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest rounded-xl p-gutter-md flex items-center gap-gutter-md border-2 border-light-outline dark:border-dark-outline">
+            <div
+              class="w-11 h-11 shrink-0 rounded-lg bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface flex items-center justify-center border border-light-outline dark:border-dark-outline">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">how_to_vote</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-md">3. Diskusi lisan &amp; voting</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Suara
+                seri tidak menggugurkan siapa pun; lanjut ronde berikutnya.</p>
+            </div>
+          </article>
+        </section>
+
+        <!-- Kanan Bawah: Akses Cepat Desktop -->
+        <nav
+          class="hidden lg:flex flex-col gap-gutter-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest rounded-xl p-gutter-lg border-2 border-light-outline dark:border-dark-outline"
+          aria-label="Akses Cepat">
+          <h2 class="font-title text-title-md">Akses Cepat</h2>
+          <div class="grid grid-cols-3 gap-gutter-sm">
+            <a href="./kategori.html"
+              class="flex flex-col items-center gap-gutter-xs p-gutter-md rounded-lg border-2 border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container hover:border-light-outline dark:hover:border-dark-primary text-center">
+              <span class="material-symbols-outlined text-title-lg text-light-primary dark:text-dark-primary"
+                aria-hidden="true">grid_view</span>
+              <span class="font-label text-label-sm">Kategori</span>
+            </a>
+            
+            <a href="./aturan.html"
+              class="flex flex-col items-center gap-gutter-xs p-gutter-md rounded-lg border-2 border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container hover:border-light-outline dark:hover:border-dark-primary text-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu_book</span>
+              <span class="font-label text-label-sm">Aturan</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+    </main>
+  </div>
+
+  <!-- 5-Slot Bottom Navbar (Mobile & Tablet) -->
+  <nav aria-label="Navigasi Utama"
+    class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border-t-2 border-light-outline dark:border-dark-outline rounded-t-xl">
+    <div class="max-w-md md:max-w-3xl mx-auto px-gutter-md h-16 grid grid-cols-5 items-center">
+      <a href="./index.html" aria-label="Beranda"
+        class="flex flex-col items-center justify-center text-light-on-surface dark:text-dark-on-surface">
+        <span
+          class="w-9 h-9 rounded-lg bg-light-surface-container dark:bg-dark-surface-container border-2 border-light-outline dark:border-dark-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: 'FILL' 1;"
+            aria-hidden="true">home</span>
+        </span>
+      </a>
+      <a href="./kategori.html" aria-label="Kategori Kata"
+        class="flex flex-col items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+        <span class="w-9 h-9 rounded-lg flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">grid_view</span>
+        </span>
+      </a>
+      <div class="flex items-center justify-center">
+        <a href="./setup-pemain.html" aria-label="Mulai Permainan Baru"
+          class="w-16 h-16 shrink-0 -mt-10 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary border-4 border-light-background dark:border-dark-background flex items-center justify-center transition-transform duration-state-change hover:scale-105 active:scale-95">
+          <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">add</span>
+        </a>
+      </div>
+      
+      <a href="./aturan.html" aria-label="Aturan Permainan"
+        class="flex flex-col items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+        <span class="w-9 h-9 rounded-lg flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">format_list_bulleted</span>
+        </span>
+      </a>
+    </div>
+  </nav>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+
+</html>

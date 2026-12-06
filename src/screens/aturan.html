@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aturan &amp; Peran — VeriX .hunt</title>
+  <link rel="stylesheet" href="./dist/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Source+Code+Pro:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased min-h-screen">
+  <div class="min-h-screen flex flex-col max-w-md md:max-w-3xl lg:max-w-6xl mx-auto px-page-margin pt-gutter-lg pb-28 lg:pb-gutter-xl gap-gutter-lg">
+
+    <!-- Top Header -->
+    <header class="flex items-center justify-between gap-gutter-md">
+      <a href="./index.html" class="flex items-center gap-gutter-sm">
+        <span class="w-9 h-9 rounded-lg bg-light-secondary dark:bg-dark-primary text-light-on-secondary dark:text-dark-on-primary flex items-center justify-center border-2 border-light-outline dark:border-dark-outline">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+        </span>
+        <span class="inline-flex items-center gap-1.5 font-title text-title-lg tracking-tight">
+          <span>VeriX</span>
+          <span class="inline-block -rotate-3 px-2 py-0.5 rounded-lg bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-primary italic border border-light-outline-variant dark:border-dark-outline-variant" style="font-family: Georgia, 'Times New Roman', serif;">.hunt</span>
+        </span>
+      </a>
+      <button type="button" data-theme-toggle aria-label="Ganti tema terang/gelap" class="w-10 h-10 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border-2 border-light-outline dark:border-dark-outline flex items-center justify-center" aria-pressed="false">
+        <span class="material-symbols-outlined text-title-md" data-theme-icon aria-hidden="true">dark_mode</span>
+      </button>
+    </header>
+
+    <h1 class="font-display text-display-lg-mobile md:text-display-lg">Peran &amp; Aturan</h1>
+
+    <!-- Bento Baris Atas: 3 Kartu Peran -->
+    <section class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-md" aria-label="Daftar Peran">
+      <article class="bg-light-inverse-surface dark:bg-dark-inverse-surface text-light-inverse-on-surface dark:text-dark-inverse-on-surface rounded-xl p-gutter-lg border-2 border-light-outline dark:border-dark-primary flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between gap-gutter-xs">
+          <h2 class="font-title text-title-lg">Civilian (Mayoritas)</h2>
+          <span class="bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm">+2 pt (+1 hidup)</span>
+        </div>
+        <p class="font-body text-body-md text-light-surface-container dark:text-dark-on-surface-variant">
+          Semua Civilian mendapat kata yang sama persis. Beri petunjuk yang jelas untuk sesama Civilian tanpa membocorkan kata ke penyusup.
+        </p>
+      </article>
+
+      <article class="bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest rounded-xl p-gutter-lg border-2 border-light-outline dark:border-dark-outline flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between gap-gutter-xs">
+          <h2 class="font-title text-title-lg">Undercover (Minoritas)</h2>
+          <span class="bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm border border-light-outline dark:border-dark-outline">+4 pt (+1 hidup)</span>
+        </div>
+        <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          Mendapat kata yang mirip namun berbeda tanpa menyadarinya. Dengarkan petunjuk lain untuk menyatu sampai akhir ronde.
+        </p>
+      </article>
+
+      <article class="bg-light-surface-container dark:bg-dark-surface-container rounded-xl p-gutter-lg border-2 border-light-outline dark:border-dark-outline flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between gap-gutter-xs">
+          <h2 class="font-title text-title-lg">Mr. White (Opsional)</h2>
+          <span class="bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm border border-light-outline dark:border-dark-outline">+6 pt (+1 hidup)</span>
+        </div>
+        <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          Min. 4 pemain. Tidak mendapat kata &amp; tidak menjadi pembicara pertama di ronde 1. Jika tersingkir, ia mendapat 1 tebakan kata Civilian.
+        </p>
+      </article>
+    </section>
+
+    <!-- Bento Baris Bawah: 2:1 (Alur Bermain vs Syarat Menang & Voting) -->
+    <main class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+      <section class="lg:col-span-8 bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest rounded-xl p-gutter-lg border-2 border-light-outline dark:border-dark-outline flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-headline-md">Alur Permainan</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+          <article class="rounded-lg p-gutter-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container flex flex-col gap-gutter-xs">
+            <h3 class="font-title text-title-md">1. Kategori &amp; Setup</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Pilih kategori kata atau acak, isi 3–12 nama pemain, atur jumlah Undercover &amp; Mr. White, lalu pilih metode voting.</p>
+          </article>
+          <article class="rounded-lg p-gutter-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container flex flex-col gap-gutter-xs">
+            <h3 class="font-title text-title-md">2. Kartu Rahasia</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Oper perangkat bergiliran. Ketuk kartu untuk melihat kata, ketuk lagi untuk menutup. Refresh selalu mengembalikan kartu tertutup.</p>
+          </article>
+          <article class="rounded-lg p-gutter-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container flex flex-col gap-gutter-xs">
+            <h3 class="font-title text-title-md">3. Petunjuk Lisan</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Pembicara pertama dipilih acak (bukan Mr. White di ronde 1), lalu berlanjut searah jarum jam. Pemain tersingkir dilewati.</p>
+          </article>
+          <article class="rounded-lg p-gutter-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container flex flex-col gap-gutter-xs">
+            <h3 class="font-title text-title-md">4. Voting &amp; Eliminasi</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Peran pemain tersingkir langsung diungkap (kata tetap rahasia sampai akhir game). Jika seri, tidak ada yang gugur.</p>
+          </article>
+        </div>
+      </section>
+
+      <aside class="lg:col-span-4 bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest rounded-xl p-gutter-lg border-2 border-light-outline dark:border-dark-outline flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 class="font-title text-title-lg">Syarat Menang</h2>
+          <ul class="list-disc pl-5 font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant flex flex-col gap-gutter-xs">
+            <li><strong>Civilian:</strong> semua Undercover dan Mr. White tersingkir.</li>
+            <li><strong>Penyusup (UC + MW):</strong> jumlah hidup mereka &ge; Civilian tersisa (termasuk 1 Civ + 1 UC + 1 MW).</li>
+            <li><strong>Mr. White:</strong> menebak kata Civilian dengan benar saat tersingkir.</li>
+          </ul>
+        </div>
+        <div class="pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs">
+          <h2 class="font-title text-title-lg">Mode Voting</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <strong>Mode A:</strong> voting rahasia bergiliran di HP. <strong>Mode B:</strong> diskusi lisan lalu tunjuk pemain tersingkir dengan konfirmasi.
+          </p>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- 5-Slot Bottom Navbar (Mobile & Tablet) -->
+  <nav aria-label="Navigasi Utama" class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border-t-2 border-light-outline dark:border-dark-outline rounded-t-xl">
+    <div class="max-w-md md:max-w-3xl mx-auto px-gutter-md h-16 grid grid-cols-5 items-center">
+      <a href="./index.html" aria-label="Beranda" class="flex flex-col items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="w-9 h-9 rounded-lg flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span>
+        </span>
+      </a>
+      <a href="./kategori.html" aria-label="Kategori Kata" class="flex flex-col items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="w-9 h-9 rounded-lg flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">grid_view</span>
+        </span>
+      </a>
+      <div class="flex items-center justify-center">
+        <a href="./setup-pemain.html" aria-label="Mulai Permainan Baru" class="w-16 h-16 shrink-0 -mt-10 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary border-4 border-light-background dark:border-dark-background flex items-center justify-center">
+          <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">add</span>
+        </a>
+      </div>
+      
+      <a href="./aturan.html" aria-label="Aturan Permainan" class="flex flex-col items-center justify-center text-light-on-surface dark:text-dark-on-surface">
+        <span class="w-9 h-9 rounded-lg bg-light-surface-container dark:bg-dark-surface-container border-2 border-light-outline dark:border-dark-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">format_list_bulleted</span>
+        </span>
+      </a>
+    </div>
+  </nav>
+
+  <script type="module" src="./src/js/app-shell.js"></script>
+</body>
+</html>
