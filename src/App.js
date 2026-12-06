@@ -1,5 +1,5 @@
 const screenNames = new Set([
-  'aturan', 'diskusi-voting', 'kartu-rahasia', 'kategori', 'papan-skor', 'setup-pemain',
+  'aturan', 'diskusi-voting', 'history', 'kartu-rahasia', 'kategori', 'papan-skor', 'setup-pemain',
 ]);
 
 let navigationId = 0;
