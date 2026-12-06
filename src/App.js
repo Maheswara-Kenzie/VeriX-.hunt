@@ -4,6 +4,11 @@ const screenNames = new Set([
 
 let navigationId = 0;
 
+function updateHeaderShade() {
+  const header = document.querySelector('[data-site-header]');
+  if (header) header.dataset.scrolled = String(window.scrollY > 0);
+}
+
 function getScreenFromUrl() {
   const hash = location.hash.slice(2).split('?')[0];
   return screenNames.has(hash) ? hash : 'beranda';
@@ -35,6 +40,7 @@ async function showScreen(name, { push = false, search = '' } = {}) {
     script.src = moduleUrl.href;
     document.body.append(script);
   }
+  updateHeaderShade();
 }
 
 export function startApp() {
@@ -49,7 +55,9 @@ export function startApp() {
     showScreen(name, { push: true, search: target.search });
   });
 
+  addEventListener('scroll', updateHeaderShade, { passive: true });
   addEventListener('hashchange', () => showScreen(getScreenFromUrl()));
   if (!location.hash) history.replaceState(null, '', '#/beranda');
   showScreen(getScreenFromUrl());
+  updateHeaderShade();
 }
