@@ -25,6 +25,7 @@ if (!game) {
 // State lokal di memori untuk bilik suara Mode A & target konfirmasi Mode B
 let isSecretBoothOpen = false;
 let pendingOpenElimTargetId = null;
+let notificationContinuation = null;
 
 const roundBadgeEl = document.getElementById('round-badge');
 const categoryTagEl = document.getElementById('category-tag');
@@ -40,6 +41,12 @@ const confirmElimModal = document.getElementById('confirm-elim-modal');
 const elimTargetNameEl = document.getElementById('elim-target-name');
 const elimCancelBtn = document.getElementById('btn-elim-cancel');
 const elimConfirmBtn = document.getElementById('btn-elim-confirm');
+const confirmTieModal = document.getElementById('confirm-tie-modal');
+const tieCancelBtn = document.getElementById('btn-tie-cancel');
+const tieConfirmBtn = document.getElementById('btn-tie-confirm');
+const gameNotificationModal = document.getElementById('game-notification-modal');
+const gameNotificationMessage = document.getElementById('game-notification-message');
+const gameNotificationCloseBtn = document.getElementById('btn-game-notification-close');
 
 const exitOpenBtn = document.getElementById('btn-exit-open');
 const exitModal = document.getElementById('exit-modal');
@@ -49,6 +56,31 @@ const exitConfirmBtn = document.getElementById('btn-exit-confirm');
 function saveAndRender() {
   storage.setGame(game);
   render();
+}
+
+function showGameNotification(message, afterClose = null) {
+  if (!gameNotificationModal || !gameNotificationMessage) return;
+  gameNotificationMessage.textContent = message;
+  notificationContinuation = afterClose;
+  gameNotificationModal.classList.remove('hidden');
+  gameNotificationCloseBtn?.focus();
+}
+
+function closeGameNotification() {
+  if (!gameNotificationModal) return;
+  gameNotificationModal.classList.add('hidden');
+  const continuation = notificationContinuation;
+  notificationContinuation = null;
+  continuation?.();
+}
+
+function eliminateAndNotify(targetId) {
+  const target = game.players.find((player) => player.id === targetId && player.alive);
+  if (!target) return;
+  const targetName = target.name;
+  eliminatePlayer(game, targetId);
+  saveAndRender();
+  showGameNotification(`${targetName} telah tereliminasi`);
 }
 
 function renderPlayersAndOrder() {
@@ -376,10 +408,10 @@ function renderActionPanel() {
           const result = tallySecretVotes(game.votes, game.players);
           if (result.isTie) {
             game.phase = 'vote_tie';
+            saveAndRender();
           } else {
-            eliminatePlayer(game, result.eliminatedId);
+            eliminateAndNotify(result.eliminatedId);
           }
-          saveAndRender();
         },
       );
       grid.appendChild(card);
@@ -407,8 +439,7 @@ function renderActionPanel() {
     'w-full py-2.5 rounded-full border-2 border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant';
   tieBtn.textContent = 'Hasil Voting Seri (Lanjut Ronde)';
   tieBtn.addEventListener('click', () => {
-    game.phase = 'vote_tie';
-    saveAndRender();
+    confirmTieModal?.classList.remove('hidden');
   });
   actionPanelEl.appendChild(tieBtn);
 }
@@ -432,9 +463,26 @@ if (elimConfirmBtn && confirmElimModal) {
     const targetId = pendingOpenElimTargetId;
     pendingOpenElimTargetId = null;
     confirmElimModal.classList.add('hidden');
-    eliminatePlayer(game, targetId);
-    saveAndRender();
+    eliminateAndNotify(targetId);
   });
+}
+
+if (tieCancelBtn && confirmTieModal) {
+  tieCancelBtn.addEventListener('click', () => confirmTieModal.classList.add('hidden'));
+}
+if (tieConfirmBtn && confirmTieModal) {
+  tieConfirmBtn.addEventListener('click', () => {
+    confirmTieModal.classList.add('hidden');
+    game.phase = 'vote_tie';
+    storage.setGame(game);
+    showGameNotification('Voting di-skip karena hasil seri', () => {
+      advanceToNextRound(game);
+      saveAndRender();
+    });
+  });
+}
+if (gameNotificationCloseBtn) {
+  gameNotificationCloseBtn.addEventListener('click', closeGameNotification);
 }
 
 if (exitOpenBtn && exitModal) {

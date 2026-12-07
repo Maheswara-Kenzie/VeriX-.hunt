@@ -1,4 +1,4 @@
-import { obfuscateText, deobfuscateText } from './storage.js';
+import { obfuscateText, deobfuscateText } from '../js/storage.js';
 
 export const MIN_PLAYERS = 3;
 export const MAX_PLAYERS = 12;

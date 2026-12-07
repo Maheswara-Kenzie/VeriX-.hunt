@@ -16,6 +16,9 @@ if (!game) {
 
 // Status terbuka HANYA di memori agar refresh/back selalu tertutup
 let isCardOpen = false;
+const PRESS_HOLD_MS = 700;
+let pressTimer = null;
+let activePress = null;
 
 const progressEl = document.getElementById('reveal-progress');
 const playerNameEl = document.getElementById('current-player-name');
@@ -45,6 +48,11 @@ function render() {
 
   if (flipCardEl) {
     flipCardEl.classList.toggle('is-flipped', isCardOpen);
+    flipCardEl.setAttribute('aria-pressed', String(isCardOpen));
+    flipCardEl.setAttribute(
+      'aria-label',
+      isCardOpen ? 'Kartu terbuka. Tekan untuk menutup.' : 'Tekan dan tahan kartu untuk membuka kata rahasia.',
+    );
   }
 
   if (isCardOpen) {
@@ -73,7 +81,7 @@ function render() {
     if (secretWordEl) secretWordEl.textContent = '•••';
     if (secretHintEl) secretHintEl.textContent = '';
     if (actionIconEl) actionIconEl.textContent = 'visibility';
-    if (actionTextEl) actionTextEl.textContent = 'Ketuk Kartu untuk Buka';
+    if (actionTextEl) actionTextEl.textContent = 'Ketuk dan Tahan Kartu untuk Buka';
   }
 }
 
@@ -104,18 +112,87 @@ function handleCardToggle() {
   render();
 }
 
-if (flipCardEl) {
-  flipCardEl.addEventListener('click', handleCardToggle);
-  flipCardEl.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      handleCardToggle();
-    }
-  });
+function clearPress(restoreClosed = false) {
+  if (pressTimer !== null) clearTimeout(pressTimer);
+  pressTimer = null;
+  const press = activePress;
+  activePress = null;
+  if (restoreClosed && press?.opened && !press.wasOpen) {
+    isCardOpen = false;
+    render();
+  }
 }
 
-if (actionBtn) {
-  actionBtn.addEventListener('click', handleCardToggle);
+function startPress(event) {
+  const isPointer = event.type === 'pointerdown';
+  const isKeyboard = event.type === 'keydown';
+  if (isPointer) {
+    if (!event.isPrimary || event.button !== 0) return;
+  } else if (isKeyboard && (event.key === 'Enter' || event.key === ' ')) {
+    event.preventDefault();
+    if (event.repeat) return;
+  } else {
+    return;
+  }
+
+  if (activePress) return;
+  activePress = {
+    target: event.currentTarget,
+    pointerId: isPointer ? event.pointerId : null,
+    key: isKeyboard ? event.key : null,
+    wasOpen: isCardOpen,
+    opened: false,
+  };
+
+  if (activePress.wasOpen) return;
+  pressTimer = window.setTimeout(() => {
+    pressTimer = null;
+    if (!activePress) return;
+    activePress.opened = true;
+    isCardOpen = true;
+    render();
+  }, PRESS_HOLD_MS);
+}
+
+function finishPress(event) {
+  if (!activePress || activePress.target !== event.currentTarget) return;
+  if (activePress.pointerId !== null) {
+    if (event.type !== 'pointerup' || event.pointerId !== activePress.pointerId) return;
+  } else if (event.type !== 'keyup' || event.key !== activePress.key) {
+    return;
+  } else {
+    event.preventDefault();
+  }
+
+  const closeCard = activePress.wasOpen;
+  clearPress();
+  if (closeCard) handleCardToggle();
+}
+
+function cancelPress(event) {
+  if (!activePress || activePress.target !== event.currentTarget) return;
+  clearPress(true);
+}
+
+for (const target of [flipCardEl, actionBtn]) {
+  if (!target) continue;
+  target.addEventListener('pointerdown', startPress);
+  target.addEventListener('pointerup', finishPress);
+  target.addEventListener('pointerleave', cancelPress);
+  target.addEventListener('pointercancel', cancelPress);
+  target.addEventListener('keydown', startPress);
+  target.addEventListener('keyup', finishPress);
+  target.addEventListener('blur', cancelPress);
+  target.addEventListener('contextmenu', (event) => event.preventDefault());
+  target.addEventListener('click', (event) => {
+    if (event.detail !== 0) return;
+    if (isCardOpen) {
+      handleCardToggle();
+    } else {
+      isCardOpen = true;
+      render();
+    }
+  });
 }
 
 // Selalu paksa kartu tertutup saat kembali lewat bfcache / back button

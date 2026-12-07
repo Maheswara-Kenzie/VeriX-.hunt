@@ -88,6 +88,30 @@
     </div>
   </div>
 
+  <!-- Modal Konfirmasi Skip Voting Seri -->
+  <div id="confirm-tie-modal" class="hidden fixed inset-0 z-50 bg-light-scrim/60 flex items-center justify-center p-page-margin" role="dialog" aria-modal="true" aria-labelledby="tie-modal-title">
+    <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface border-2 border-light-outline dark:border-dark-primary rounded-xl p-gutter-lg max-w-sm w-full flex flex-col gap-gutter-md">
+      <h2 id="tie-modal-title" class="font-headline text-headline-md">Lewati Voting Seri?</h2>
+      <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        Tidak ada pemain yang gugur. Lewati hasil seri dan lanjutkan ke ronde berikutnya?
+      </p>
+      <div class="flex items-center justify-end gap-gutter-sm">
+        <button id="btn-tie-cancel" type="button" class="px-gutter-md py-2.5 rounded-full border-2 border-light-outline dark:border-dark-outline font-label text-label-lg">Batal</button>
+        <button id="btn-tie-confirm" type="button" class="px-gutter-md py-2.5 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary border-2 border-light-outline dark:border-dark-outline font-label text-label-lg">Ya, Lewati</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Popup Notifikasi Aksi Game -->
+  <div id="game-notification-modal" class="hidden fixed inset-0 z-50 bg-light-scrim/60 flex items-center justify-center p-page-margin" role="dialog" aria-modal="true" aria-labelledby="game-notification-message">
+    <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface border-2 border-light-outline dark:border-dark-primary rounded-xl p-gutter-lg max-w-sm w-full flex flex-col gap-gutter-md">
+      <h2 id="game-notification-message" class="font-headline text-headline-md break-words"></h2>
+      <div class="flex items-center justify-end gap-gutter-sm">
+        <button id="btn-game-notification-close" type="button" class="px-gutter-md py-2.5 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary border-2 border-light-outline dark:border-dark-outline font-label text-label-lg">Lanjut</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Modal Konfirmasi Keluar -->
   <div id="exit-modal" class="hidden fixed inset-0 z-50 bg-light-scrim/60 flex items-center justify-center p-page-margin" role="dialog" aria-modal="true" aria-labelledby="exit-modal-title">
     <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface border-2 border-light-outline dark:border-dark-primary rounded-xl p-gutter-lg max-w-sm w-full flex flex-col gap-gutter-md">
