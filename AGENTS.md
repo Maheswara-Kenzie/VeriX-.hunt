@@ -6,7 +6,7 @@ Panduan permanen untuk agent coding di proyek **VeriX .hunt** (game tebak kata s
 - **Tanya dulu, jangan memutuskan sendiri** untuk hal desain, aturan main, tampilan, data, atau stack. Ajukan 2-3 opsi dengan trade-off singkat, tunggu pilihan pemilik proyek.
 - **Hemat token:** jangan membaca seluruh codebase. Cari dengan Grep/Glob, baca hanya bagian relevan, jangan membaca ulang file yang sudah dibaca. Jawaban singkat, tanpa pengulangan.
 - Perubahan sekecil dan serapi mungkin. Ikuti gaya kode dan penamaan yang sudah ada.
-- Jangan menambah dependency, refactor di luar permintaan, atau commit tanpa izin. Pengecualian yang sudah disetujui: Tailwind CSS (build lokal).
+- Jangan menambah dependency, refactor di luar permintaan, atau commit tanpa izin. Pengecualian yang sudah disetujui: Tailwind CSS (build lokal) dan `playwright-core` hanya sebagai devDependency untuk uji browser.
 - Jalankan build/lint/uji sekali di akhir pekerjaan, bukan di setiap langkah.
 - Bahasa komunikasi dan teks antarmuka: **Indonesia**.
 
@@ -29,8 +29,10 @@ Untuk 3-12 pemain, tatap muka. Tiap pemain diam-diam mendapat satu kata. Mayorit
 ## Keputusan final (jangan diubah tanpa izin)
 **Platform dan merek**
 - Web, mobile-first, satu perangkat dioper bergiliran (utamanya HP). Tanpa server, akun, atau online. Logika sepenuhnya di klien.
+- Setiap perpindahan layar, termasuk back/forward browser, mengatur scroll window dan elemen scroll dalam ke posisi paling atas secara instan; gunakan `history.scrollRestoration = 'manual'`.
 - Nama game: **VeriX .hunt**.
 - **Responsive:** HP dan desktop punya tata letak sendiri yang menyesuaikan perangkat (bukan sekadar layout HP yang diperlebar atau ditengahkan). Di desktop gunakan **bento grid layout**. Susunan kotak per layar dan breakpoint diusulkan agent per layar, lalu disetujui pemilik proyek.
+- Tidak boleh ada scroll horizontal pada ukuran layar mana pun. Jangan gunakan `100vw` atau `-100vw` untuk menjulurkan elemen keluar viewport.
 - Styling: **Tailwind CSS dengan build lokal** (bukan CDN runtime). Font (Plus Jakarta Sans) dan ikon (Material Symbols) tetap dimuat dari CDN.
 
 **Pemain dan peran**
@@ -114,7 +116,7 @@ _Semua poin Fase 0 telah diputuskan._
 ## Stack dan struktur (isi setelah diputuskan)
 - Styling: Tailwind CSS build lokal (`src/css/input.css` → `dist/styles.css`). Font (Plus Jakarta Sans) & ikon (Material Symbols) via CDN.
 - Struktur proyek: Halaman HTML terpisah (MPA, 8 halaman di root) + modul ES bersama (`src/js/`).
-- Perintah: install `npm install` | dev `npm run dev` | build `npm run build` | lint `npm run lint` | uji `npm test`
+- Perintah: install `npm install` | dev `npm run dev` | build `npm run build` | lint `npm run lint` | uji logika `npm test` | uji layout `npm run uji:layout` | uji navigasi `npm run uji:navigasi`
 
 ## Standar kode
 - Logika game (pembagian peran, voting, syarat menang) **dipisah dari tampilan** supaya mudah diuji.

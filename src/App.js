@@ -11,6 +11,18 @@ function updateHeaderShade() {
   if (header) header.dataset.scrolled = String(window.scrollY > 0);
 }
 
+function resetScroll() {
+  window.scrollTo(0, 0);
+  document.documentElement.scrollTop = 0;
+  document.body.scrollTop = 0;
+  document.querySelectorAll('*').forEach((element) => {
+    if (element.scrollTop || element.scrollLeft) {
+      element.scrollTop = 0;
+      element.scrollLeft = 0;
+    }
+  });
+}
+
 function getScreenFromUrl() {
   const hash = location.hash.slice(2).split('?')[0];
   return screenNames.has(hash) ? hash : 'beranda';
@@ -35,6 +47,7 @@ async function showScreen(name, { push = false, search = '' } = {}) {
   document.title = page.title;
   document.body.className = page.body.className;
   document.body.innerHTML = page.body.innerHTML.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
+  resetScroll();
 
   const pageScript = page.querySelector('script[type="module"][src]');
   const modulePath = name === 'beranda' ? './src/screens/beranda.js' : pageScript?.getAttribute('src');
@@ -50,6 +63,7 @@ async function showScreen(name, { push = false, search = '' } = {}) {
 }
 
 export function startApp() {
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   document.addEventListener('click', (event) => {
     const link = event.target.closest('a[href]');
     if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;

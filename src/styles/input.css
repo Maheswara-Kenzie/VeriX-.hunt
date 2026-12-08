@@ -24,26 +24,26 @@
   z-index: 50;
   min-height: 72px;
   isolation: isolate;
+  background-image: linear-gradient(var(--site-header-background), var(--site-header-background));
+  background-size: 100vw 100%;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
-.site-header::before {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  inset: 0 -100vw;
-  background: #f4f6f5;
+.site-header {
+  --site-header-background: #f4f6f5;
 }
 
-.dark .site-header::before {
-  background: #1b2326;
+.dark .site-header {
+  --site-header-background: #1b2326;
 }
 
-.site-header[data-scrolled='true']::before {
-  background: #e5e7e6;
+.site-header[data-scrolled='true'] {
+  --site-header-background: #e5e7e6;
 }
 
-.dark .site-header[data-scrolled='true']::before {
-  background: #151c1f;
+.dark .site-header[data-scrolled='true'] {
+  --site-header-background: #151c1f;
 }
 
 .flip-scene {
