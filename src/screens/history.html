@@ -28,7 +28,7 @@
       <span id="history-count-badge" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container border-2 border-light-outline dark:border-dark-outline font-mono text-mono-md">0/7 Sesi</span>
     </div>
     <main class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
-      <section class="lg:col-span-8 flex flex-col gap-gutter-md">
+      <section class="order-2 lg:order-1 lg:col-span-8 flex flex-col gap-gutter-md">
         <div class="flex items-center justify-between gap-gutter-sm">
           <h2 class="font-title text-title-lg">Riwayat Sesi</h2>
           <button id="btn-clear-history" type="button" class="px-gutter-md py-gutter-sm rounded border-2 border-light-outline dark:border-dark-outline font-label text-label-sm">Hapus riwayat</button>
@@ -36,11 +36,22 @@
         <p id="history-empty" class="hidden rounded-xl border-2 border-light-outline dark:border-dark-outline bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest p-gutter-lg text-body-md">Belum ada riwayat permainan.</p>
         <div id="history-list" class="flex flex-col gap-gutter-md"></div>
       </section>
-      <aside class="lg:col-span-4 flex flex-col gap-gutter-md rounded-xl border-2 border-light-outline dark:border-dark-outline bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest p-gutter-lg">
-        <h2 class="font-title text-title-lg">Ringkasan</h2>
-        <div><p class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Skor tertinggi</p><p id="summary-top-player" class="font-title text-title-md">Belum ada</p></div>
-        <div><p class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Terakhir main</p><p id="summary-last-time" class="font-title text-title-md">—</p></div>
-        <button id="btn-reset-all" type="button" class="mt-gutter-sm px-gutter-md py-gutter-sm rounded border-2 border-light-error text-light-error font-label text-label-sm">Reset semua data</button>
+      <aside class="order-1 lg:order-2 lg:col-span-4 flex flex-col gap-gutter-md rounded-xl border-2 border-light-outline dark:border-dark-outline bg-light-secondary dark:bg-dark-surface-container-high p-gutter-lg text-white">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 class="font-label text-label-sm uppercase tracking-wider text-light-surface-container dark:text-dark-on-surface-variant">Catatan Sesi Offline</h2>
+          <span class="rounded-full bg-light-primary dark:bg-dark-primary px-gutter-sm py-gutter-xs font-label text-label-sm text-light-on-primary dark:text-dark-on-primary">Tersimpan Lokal</span>
+        </div>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <div class="min-w-0 rounded-lg bg-white/10 p-gutter-md">
+            <p class="font-label text-label-sm text-white/70">Pemenang</p>
+            <p id="summary-winner" class="mt-gutter-xs font-title text-title-md break-words">—</p>
+          </div>
+          <div class="min-w-0 rounded-lg bg-white/10 p-gutter-md">
+            <p class="font-label text-label-sm text-white/70">Terakhir Main</p>
+            <p id="summary-last-time" class="mt-gutter-xs font-title text-title-md break-words">—</p>
+          </div>
+        </div>
+        <button id="btn-reset-all" type="button" class="mt-gutter-sm min-h-11 rounded border-2 border-white/60 px-gutter-md py-gutter-sm font-label text-label-sm text-white">Reset semua data</button>
       </aside>
     </main>
   </div>

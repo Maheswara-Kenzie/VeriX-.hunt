@@ -15,7 +15,7 @@ import {
 initTheme();
 
 const params = new URLSearchParams(window.location.hash.split('?')[1] || '');
-const categoryId = params.get('kategori') || 'acak';
+let categoryId = params.get('kategori') || 'acak';
 
 const addPlayerForm = document.getElementById('add-player-form');
 const playerInput = document.getElementById('player-name-input');
@@ -24,8 +24,39 @@ const playerErrorEl = document.getElementById('player-error');
 const emptyHintEl = document.getElementById('empty-players-hint');
 const playerCountBadge = document.getElementById('player-count-badge');
 
-const selectedCategoryLabel = document.getElementById('selected-category-label');
 const wordbankErrorBox = document.getElementById('wordbank-error-box');
+const setupCategoryOptionsEl = document.getElementById('setup-category-options');
+
+const wizardStepLabelEl = document.getElementById('wizard-step-label');
+const wizardStepNumberEl = document.getElementById('wizard-step-number');
+const wizardStepTitleEl = document.getElementById('wizard-step-title');
+const wizardStepHintEl = document.getElementById('wizard-step-hint');
+const wizardProgressEl = document.getElementById('wizard-progress');
+const wizardBackBtn = document.getElementById('wizard-back');
+const wizardNextBtn = document.getElementById('wizard-next');
+const wizardSections = [
+  document.getElementById('step-players'),
+  document.getElementById('step-category'),
+  document.getElementById('step-roles'),
+  document.getElementById('step-voting'),
+];
+const wizardTitles = ['Daftar Pemain', 'Kategori Kata', 'Komposisi Peran', 'Metode Voting'];
+const wizardHints = [
+  'Tambahkan minimal 3 nama pemain yang valid.',
+  'Pilih semua kategori atau satu kategori dari bank kata.',
+  'Atur jumlah Undercover dan Mr. White untuk game ini.',
+  'Pilih cara pemain memberikan suara sebelum mulai.',
+];
+const shortCategoryNames = {
+  'makanan-minuman': 'Kuliner',
+  hewan: 'Hewan',
+  tempat: 'Tempat',
+  benda: 'Benda',
+  profesi: 'Profesi',
+  aktivitas: 'Hobi',
+  transportasi: 'Transportasi',
+  alam: 'Alam',
+};
 
 const civilianCountEl = document.getElementById('civilian-count');
 const undercoverCountEl = document.getElementById('undercover-count');
@@ -44,6 +75,7 @@ let undercoverCount = getRoleBounds(players.length).suggestedUndercover;
 let mrWhiteEnabled = false;
 let votingMode = 'A';
 let wordBank = null;
+let currentStep = 0;
 
 function showError(msg) {
   if (!playerErrorEl) return;
@@ -54,6 +86,90 @@ function showError(msg) {
   }
   playerErrorEl.textContent = msg;
   playerErrorEl.classList.remove('hidden');
+}
+
+function canContinueStep() {
+  if (currentStep === 0) return validatePlayerList(players).ok;
+  if (currentStep === 1) {
+    return Boolean(
+      wordBank &&
+      (categoryId === 'acak' || wordBank.kategori.some((category) => category.id === categoryId)),
+    );
+  }
+  return true;
+}
+
+function updateWizard() {
+  const stepNumber = currentStep + 1;
+  for (const [index, section] of wizardSections.entries()) {
+    section?.classList.toggle('hidden', index !== currentStep);
+  }
+  if (wizardStepLabelEl) wizardStepLabelEl.textContent = `Langkah ${stepNumber} dari 4`;
+  if (wizardStepNumberEl) wizardStepNumberEl.textContent = `${stepNumber}/4`;
+  if (wizardStepTitleEl) wizardStepTitleEl.textContent = wizardTitles[currentStep];
+  if (wizardStepHintEl) wizardStepHintEl.textContent = wizardHints[currentStep];
+  wizardProgressEl?.setAttribute('aria-valuenow', String(stepNumber));
+
+  for (const segment of wizardProgressEl?.querySelectorAll('[data-wizard-segment]') || []) {
+    const active = Number(segment.dataset.wizardSegment) <= stepNumber;
+    segment.classList.toggle('bg-light-primary', active);
+    segment.classList.toggle('dark:bg-dark-primary', active);
+    segment.classList.toggle('bg-light-surface-container', !active);
+    segment.classList.toggle('dark:bg-dark-surface-container', !active);
+  }
+
+  wizardBackBtn?.classList.toggle('hidden', currentStep === 0);
+  wizardNextBtn?.classList.toggle('hidden', currentStep === 3);
+  if (wizardNextBtn) wizardNextBtn.disabled = !canContinueStep();
+  if (startBtn) {
+    startBtn.classList.toggle('hidden', currentStep !== 3);
+    startBtn.disabled = !validatePlayerList(players).ok || !wordBank;
+  }
+}
+
+function updateSetupCategorySelection() {
+  for (const button of setupCategoryOptionsEl?.querySelectorAll('[data-setup-category-id]') || []) {
+    const selected = button.dataset.setupCategoryId === categoryId;
+    button.setAttribute('aria-pressed', String(selected));
+    button.classList.toggle('bg-light-inverse-surface', selected);
+    button.classList.toggle('dark:bg-dark-primary', selected);
+    button.classList.toggle('text-light-inverse-on-surface', selected);
+    button.classList.toggle('dark:text-dark-on-primary', selected);
+    button.classList.toggle('bg-[#e4f0ed]', !selected);
+    button.classList.toggle('dark:bg-dark-surface-container', !selected);
+    button.classList.toggle('text-light-on-surface', !selected);
+    button.classList.toggle('dark:text-dark-on-surface', !selected);
+  }
+}
+
+function renderSetupCategories() {
+  if (!wordBank || !setupCategoryOptionsEl) return;
+  const options = [
+    { id: 'acak', label: 'Semua' },
+    ...wordBank.kategori.map((category) => ({
+      id: category.id,
+      label: shortCategoryNames[category.id] || category.nama,
+    })),
+  ];
+  if (!options.some((option) => option.id === categoryId)) categoryId = 'acak';
+
+  setupCategoryOptionsEl.innerHTML = '';
+  for (const option of options) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.setupCategoryId = option.id;
+    button.setAttribute('aria-pressed', 'false');
+    button.className =
+      'cursor-pointer px-gutter-md py-gutter-sm rounded-full border-2 border-light-outline dark:border-dark-outline font-label text-label-lg transition-colors';
+    button.textContent = option.label;
+    button.addEventListener('click', () => {
+      categoryId = option.id;
+      updateSetupCategorySelection();
+      updateWizard();
+    });
+    setupCategoryOptionsEl.appendChild(button);
+  }
+  updateSetupCategorySelection();
 }
 
 function updateRoleUI() {
@@ -132,6 +248,7 @@ function renderPlayers() {
       showError('');
       players[idx] = check.value;
       storage.setSavedPlayers(players);
+      updateWizard();
     });
 
     const delBtn = document.createElement('button');
@@ -152,11 +269,13 @@ function renderPlayers() {
       showError('');
       renderPlayers();
       updateRoleUI();
+      updateWizard();
     });
 
     li.append(num, input, delBtn);
     playerListEl.appendChild(li);
   });
+  updateWizard();
 }
 
 function updateVoteModeUI() {
@@ -182,17 +301,12 @@ async function ensureWordBank() {
   if (wordbankErrorBox) wordbankErrorBox.innerHTML = '';
   try {
     wordBank = await loadWordBank();
-    if (selectedCategoryLabel) {
-      if (categoryId === 'acak') {
-        selectedCategoryLabel.textContent = 'Acak (Semua Kategori)';
-      } else {
-        const found = wordBank.kategori.find((k) => k.id === categoryId);
-        selectedCategoryLabel.textContent = found ? found.nama : 'Acak (Semua Kategori)';
-      }
-    }
+    renderSetupCategories();
+    updateWizard();
     return true;
   } catch (err) {
     renderWordBankError(wordbankErrorBox, err.message, ensureWordBank);
+    updateWizard();
     return false;
   }
 }
@@ -216,7 +330,32 @@ if (addPlayerForm) {
     undercoverCount = getRoleBounds(players.length).suggestedUndercover;
     renderPlayers();
     updateRoleUI();
+    updateWizard();
     playerInput.focus();
+  });
+}
+
+if (wizardNextBtn) {
+  wizardNextBtn.addEventListener('click', async () => {
+    if (currentStep === 0) {
+      const check = validatePlayerList(players);
+      if (!check.ok) {
+        showError(check.error);
+        return;
+      }
+      showError('');
+    }
+    if (currentStep === 1 && !wordBank && !(await ensureWordBank())) return;
+    if (!canContinueStep()) return;
+    currentStep = Math.min(currentStep + 1, 3);
+    updateWizard();
+  });
+}
+
+if (wizardBackBtn) {
+  wizardBackBtn.addEventListener('click', () => {
+    currentStep = Math.max(currentStep - 1, 0);
+    updateWizard();
   });
 }
 
@@ -250,6 +389,7 @@ for (const btn of voteModeBtns) {
 
 if (startBtn) {
   startBtn.addEventListener('click', async () => {
+    if (currentStep !== 3) return;
     const check = validatePlayerList(players);
     if (!check.ok) {
       showError(check.error);
@@ -285,4 +425,5 @@ if (startBtn) {
 renderPlayers();
 updateRoleUI();
 updateVoteModeUI();
+updateWizard();
 ensureWordBank();

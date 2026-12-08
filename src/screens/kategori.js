@@ -5,13 +5,24 @@ initTheme();
 
 const CATEGORY_ICONS = {
   'makanan-minuman': 'restaurant',
-  'tempat-wisata': 'storefront',
-  'hewan-alam': 'pets',
-  'teknologi-gadget': 'devices',
-  'olahraga-hobi': 'sports_esports',
-  'profesi-aktivitas': 'work',
-  'benda-rumah': 'chair',
-  'hiburan-budaya': 'movie',
+  hewan: 'pets',
+  tempat: 'storefront',
+  benda: 'weekend',
+  profesi: 'work',
+  aktivitas: 'sports_esports',
+  transportasi: 'directions_car',
+  alam: 'landscape',
+};
+
+const CATEGORY_BADGE_CLASSES = {
+  'makanan-minuman': 'bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary',
+  hewan: 'bg-[#c4efd2] text-[#162024] dark:bg-[#28553d] dark:text-[#f1f5f4]',
+  tempat: 'bg-[#cde7ff] text-[#162024] dark:bg-[#294964] dark:text-[#f1f5f4]',
+  benda: 'bg-[#e5d8ff] text-[#162024] dark:bg-[#49345c] dark:text-[#f1f5f4]',
+  profesi: 'bg-[#ffe7a8] text-[#162024] dark:bg-[#62511f] dark:text-[#f1f5f4]',
+  aktivitas: 'bg-[#ffd5e6] text-[#162024] dark:bg-[#63374d] dark:text-[#f1f5f4]',
+  transportasi: 'bg-[#ffd9b5] text-[#162024] dark:bg-[#634224] dark:text-[#f1f5f4]',
+  alam: 'bg-[#c8eee5] text-[#162024] dark:bg-[#1f5147] dark:text-[#f1f5f4]',
 };
 
 const totalPairsBadge = document.getElementById('total-pairs-badge');
@@ -89,13 +100,12 @@ function renderCategories() {
       'text-left bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest rounded-xl p-gutter-md flex items-center justify-between gap-gutter-md border-2 border-light-outline dark:border-dark-outline transition-transform duration-state-change active:scale-[0.99]';
 
     const left = document.createElement('div');
-    left.className = 'flex items-center gap-gutter-md min-w-0';
+    left.className = 'flex items-center gap-gutter-sm min-w-0';
 
     const iconWrap = document.createElement('span');
-    iconWrap.className =
-      'w-10 h-10 shrink-0 rounded-lg bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface flex items-center justify-center border border-light-outline dark:border-dark-outline';
+    iconWrap.className = `w-7 h-7 shrink-0 rounded-sm flex items-center justify-center border border-light-outline dark:border-dark-outline ${CATEGORY_BADGE_CLASSES[kat.id] || 'bg-[#e4f0ed] text-[#162024] dark:bg-dark-surface-container dark:text-dark-on-surface'}`;
     const icon = document.createElement('span');
-    icon.className = 'material-symbols-outlined text-title-md';
+    icon.className = 'material-symbols-outlined text-label-sm';
     icon.setAttribute('aria-hidden', 'true');
     icon.textContent = CATEGORY_ICONS[kat.id] || 'label';
     iconWrap.appendChild(icon);
