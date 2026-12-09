@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="450" viewBox="0 0 1600 450" role="img" aria-labelledby="title description">
+  <title id="title">VeriX .hunt</title>
+  <desc id="description">Game tebak kata sosial, satu perangkat, oper bergiliran.</desc>
+  <rect width="1600" height="450" fill="#F4F6F5" />
+  <text x="400" y="245" fill="#162024" font-family="Arial, Helvetica, sans-serif" font-size="154" font-weight="400" letter-spacing="-5">VeriX</text>
+  <g transform="rotate(-4 1085 219)">
+    <rect x="840" y="105" width="365" height="170" rx="46" fill="#D9EDE8" stroke="#C5D2CE" stroke-width="2" />
+    <text x="876" y="244" fill="#162024" font-family="Georgia, 'Times New Roman', serif" font-size="143" font-style="italic" letter-spacing="-5">.hunt</text>
+  </g>
+  <text x="800" y="365" fill="#52636A" font-family="Arial, Helvetica, sans-serif" font-size="37" font-weight="400" text-anchor="middle">Game tebak kata sosial · satu perangkat · oper bergiliran</text>
+</svg>
