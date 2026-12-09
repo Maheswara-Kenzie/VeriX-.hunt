@@ -44,74 +44,64 @@
           </p>
         </div>
 
-        <button id="btn-card-action" type="button" class="w-full inline-flex select-none items-center justify-center gap-gutter-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-gutter-lg py-4 rounded-full border-2 border-light-outline dark:border-dark-outline font-label text-label-lg text-center transition-transform duration-state-change active:scale-95">
-          <span id="btn-card-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">visibility</span>
-          <span id="btn-card-text">Ketuk dan Tahan Kartu untuk Buka</span>
-        </button>
       </section>
 
-      <!-- Kanan (7): Kartu Rahasia (ukuran terkendali max-w-sm agar aman dari intipan samping) -->
+      <!-- Kanan (7): Amplop rahasia dengan garis sobek yang bisa digeser -->
       <section class="lg:col-span-7 flex flex-col items-center justify-center">
-        <div class="flip-scene w-full max-w-sm mx-auto">
-          <div id="flipbook-card" role="button" tabindex="0" aria-label="Ketuk kartu untuk membuka atau menutup kata rahasia" class="flip-card select-none">
-
-            <!-- FRONT FACE (Tertutup) -->
-            <article class="flip-face flip-face-front bg-light-inverse-surface dark:bg-dark-surface-container-low text-light-inverse-on-surface dark:text-dark-on-surface border-2 border-light-outline dark:border-dark-primary rounded-xl p-gutter-md flex flex-col">
-              <div class="flex-1 rounded-lg border border-light-on-surface-variant/40 dark:border-dark-outline p-gutter-md flex flex-col justify-between items-center text-center">
-                <div class="w-full flex items-center justify-between text-light-primary dark:text-dark-primary font-title text-title-md leading-none" aria-hidden="true">
-                  <span>♠</span>
-                  <span>♥</span>
-                </div>
-
-                <div class="flex flex-col items-center gap-gutter-md py-gutter-sm">
-                  <div class="w-20 h-20 rounded-lg bg-light-inverse-surface dark:bg-dark-surface-dim border-2 border-light-primary dark:border-dark-primary -rotate-3 flex items-center justify-center">
-                    <span class="material-symbols-outlined text-headline-lg text-light-primary dark:text-dark-primary" aria-hidden="true">lock</span>
-                  </div>
-                  <div class="flex flex-col items-center leading-tight">
-                    <span class="font-display text-headline-md uppercase italic tracking-wide">Strictly</span>
-                    <span class="font-display text-headline-md uppercase italic tracking-wide text-light-primary dark:text-dark-primary">Classified</span>
-                  </div>
-                  <span class="w-10 h-1 rounded-full bg-light-primary dark:bg-dark-primary" aria-hidden="true"></span>
-                  <span class="font-label text-label-sm uppercase tracking-widest text-light-surface-container dark:text-dark-on-surface-variant">
-                    Tekan dan tahan untuk membuka
-                  </span>
-                </div>
-
-                <div class="w-full flex items-center justify-between text-light-primary dark:text-dark-primary font-title text-title-md leading-none" aria-hidden="true">
-                  <span>♣</span>
-                  <span>♦</span>
-                </div>
-              </div>
-            </article>
-
-            <!-- BACK FACE (Terbuka — ukuran identik untuk semua peran termasuk Mr. White) -->
-            <article class="flip-face flip-face-back bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface border-2 border-light-outline dark:border-dark-primary rounded-xl p-gutter-md flex flex-col">
-              <div class="flex-1 rounded-lg border border-light-outline-variant dark:border-dark-outline p-gutter-md flex flex-col justify-between items-center text-center">
-                <div class="w-full flex items-center justify-between gap-gutter-sm">
-                  <span class="text-light-primary dark:text-dark-primary font-title text-title-md leading-none" aria-hidden="true">♠</span>
-                  <span id="revealed-player-name" class="bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-primary px-gutter-md py-gutter-xs rounded-full border border-light-outline dark:border-dark-primary font-label text-label-sm">Pemain</span>
-                  <span class="text-light-primary dark:text-dark-primary font-title text-title-md leading-none" aria-hidden="true">♥</span>
-                </div>
-
-                <div class="bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface rounded-xl p-gutter-lg w-full border-2 border-light-outline dark:border-dark-primary flex flex-col gap-gutter-xs">
-                  <span id="word-eyebrow" class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant dark:text-dark-on-surface-variant">Kata rahasiamu</span>
-                  <h2 id="secret-word-display" class="font-display text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-primary break-words">-</h2>
-                  <p id="secret-word-hint" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant pt-gutter-xs">Ingat kata ini baik-baik. Jangan sampai penyusup menebaknya!</p>
-                </div>
-
-                <div class="w-full flex items-center justify-between gap-gutter-sm">
-                  <span class="text-light-primary dark:text-dark-primary font-title text-title-md leading-none" aria-hidden="true">♣</span>
-                  <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Ketuk lagi untuk menutup</span>
-                  <span class="text-light-primary dark:text-dark-primary font-title text-title-md leading-none" aria-hidden="true">♦</span>
-                </div>
-              </div>
-            </article>
-
-          </div>
-        </div>
+        <button id="secret-envelope" type="button" class="secret-envelope" aria-expanded="false" aria-controls="letter-dialog" aria-describedby="envelope-instruction">
+          <span class="envelope-inner-border" aria-hidden="true"></span>
+          <span class="envelope-suit envelope-suit-top-left" aria-hidden="true">♠</span>
+          <span class="envelope-suit envelope-suit-top-right" aria-hidden="true">♥</span>
+          <span class="envelope-suit envelope-suit-bottom-left" aria-hidden="true">♣</span>
+          <span class="envelope-suit envelope-suit-bottom-right" aria-hidden="true">♦</span>
+          <span class="envelope-letter-slip" aria-hidden="true">
+            <span class="letter-slip-stamp">VX / FILE</span>
+            <span class="letter-slip-rule"></span>
+            <span class="letter-slip-label">CLASSIFIED DOCUMENT</span>
+            <span class="letter-slip-mark"></span>
+          </span>
+          <span class="envelope-flap" aria-hidden="true"></span>
+          <span class="envelope-swipe-arrow envelope-swipe-arrow--top" aria-hidden="true">
+            <svg viewBox="0 0 16 10" width="28" height="18" focusable="false">
+              <path d="M1 5h12m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.25" />
+            </svg>
+          </span>
+          <span class="envelope-swipe-arrow envelope-swipe-arrow--middle" aria-hidden="true">
+            <svg viewBox="0 0 16 10" width="28" height="18" focusable="false">
+              <path d="M1 5h12m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.25" />
+            </svg>
+          </span>
+          <span class="envelope-swipe-arrow" aria-hidden="true">
+            <svg viewBox="0 0 16 10" width="28" height="18" focusable="false">
+              <path d="M1 5h12m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.25" />
+            </svg>
+          </span>
+          <span class="envelope-seam" aria-hidden="true"></span>
+          <span class="envelope-seal" aria-hidden="true"><span class="material-symbols-outlined">lock</span></span>
+          <span class="envelope-classification"><span>Strictly</span><strong>Classified</strong></span>
+          <span class="envelope-instruction" id="envelope-instruction">
+            <span class="envelope-tear-arrow" aria-hidden="true">↔</span>
+            <span>Gesek sobek garis atas</span>
+          </span>
+        </button>
       </section>
     </main>
   </div>
+
+  <dialog id="letter-dialog" class="secret-letter-dialog" aria-labelledby="letter-title">
+    <article class="secret-letter-paper">
+      <div class="letter-corner-letter" aria-hidden="true">VX / RAHASIA</div>
+      <div class="letter-suits" aria-hidden="true"><span>♠</span><span>♥</span></div>
+      <p class="letter-eyebrow">VERIX .HUNT · SURAT RAHASIA</p>
+      <h2 id="letter-title" class="letter-player-name"></h2>
+      <p id="letter-role" class="letter-role"></p>
+      <div class="letter-rule" aria-hidden="true"></div>
+      <p class="letter-word-label">KATA RAHASIA</p>
+      <p id="letter-word" class="letter-word"></p>
+      <div class="letter-suits letter-suits-bottom" aria-hidden="true"><span>♣</span><span>♦</span></div>
+      <button id="btn-letter-next" type="button" class="letter-next-button">Sudah Dilihat · Selanjutnya</button>
+    </article>
+  </dialog>
 
   <!-- Modal Konfirmasi Keluar -->
   <div id="exit-modal" class="hidden fixed inset-0 z-50 bg-light-scrim/60 flex items-center justify-center p-page-margin" role="dialog" aria-modal="true" aria-labelledby="exit-modal-title">
